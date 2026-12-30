@@ -110,13 +110,13 @@ public sealed class ShipmentServiceTests
     [Fact]
     public async Task UpdateShipmentStatusAsync_NotFound_ThrowsNotFoundException()
     {
-        _repositoryMock.Setup(r => r.GetByIdAsync(It.IsAny<Guid>(), true, false, It.IsAny<CancellationToken>()))
+        _repositoryMock.Setup(r => r.GetByIdAsync(It.IsAny<int>(), true, false, It.IsAny<CancellationToken>()))
             .ReturnsAsync((Shipment?)null);
 
         var request = new UpdateShipmentStatusRequest(ShipmentStatus.Booked, "EMP-101", "Confirm");
 
         await Assert.ThrowsAsync<NotFoundException>(() =>
-            _sut.UpdateShipmentStatusAsync(Guid.NewGuid(), request, CancellationToken.None));
+            _sut.UpdateShipmentStatusAsync(9999, request, CancellationToken.None));
     }
 
     private sealed class FixedTimeProvider(DateTimeOffset fixedUtcNow) : TimeProvider

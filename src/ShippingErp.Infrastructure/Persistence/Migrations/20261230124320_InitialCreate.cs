@@ -15,7 +15,8 @@ namespace ShippingErp.Infrastructure.Persistence.Migrations
                 name: "Shipments",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     ShipmentNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     CustomerName = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
                     Origin = table.Column<string>(type: "nvarchar(120)", maxLength: 120, nullable: false),
@@ -44,8 +45,9 @@ namespace ShippingErp.Infrastructure.Persistence.Migrations
                 name: "ShipmentStatusHistories",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    ShipmentId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ShipmentId = table.Column<int>(type: "int", nullable: false),
                     PreviousStatus = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: true),
                     NewStatus = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
                     ChangedAt = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),

@@ -35,11 +35,11 @@ public sealed class ShipmentsController : ControllerBase
     /// <summary>
     /// Retrieves a single shipment by ID, including calculated EstimatedProfit and status history.
     /// </summary>
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:int}")]
     [ProducesResponseType(typeof(ShipmentResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ShipmentResponse>> GetById(
-        Guid id,
+        int id,
         CancellationToken cancellationToken)
     {
         var shipment = await _shipmentService.GetShipmentByIdAsync(id, cancellationToken);
@@ -63,13 +63,13 @@ public sealed class ShipmentsController : ControllerBase
     /// <summary>
     /// Transitions a shipment to a new status and records the change in status history.
     /// </summary>
-    [HttpPatch("{id:guid}/status")]
+    [HttpPatch("{id:int}/status")]
     [ProducesResponseType(typeof(ShipmentResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     public async Task<ActionResult<ShipmentResponse>> UpdateStatus(
-        Guid id,
+        int id,
         [FromBody] UpdateShipmentStatusRequest request,
         CancellationToken cancellationToken)
     {

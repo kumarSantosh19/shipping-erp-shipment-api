@@ -80,7 +80,7 @@ public sealed class ShipmentService : IShipmentService
         return MapToDetailResponse(shipment, nowUtc);
     }
 
-    public async Task<ShipmentResponse> GetShipmentByIdAsync(Guid id, CancellationToken cancellationToken)
+    public async Task<ShipmentResponse> GetShipmentByIdAsync(int id, CancellationToken cancellationToken)
     {
         var shipment = await _repository.GetByIdAsync(
             id,
@@ -134,7 +134,7 @@ public sealed class ShipmentService : IShipmentService
     }
 
     public async Task<ShipmentResponse> UpdateShipmentStatusAsync(
-        Guid id,
+        int id,
         UpdateShipmentStatusRequest request,
         CancellationToken cancellationToken)
     {

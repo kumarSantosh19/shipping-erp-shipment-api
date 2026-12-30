@@ -18,7 +18,7 @@ public sealed class ShipmentRepository : IShipmentRepository
     }
 
     public async Task<Shipment?> GetByIdAsync(
-        Guid id,
+        int id,
         bool includeHistory,
         bool asNoTracking,
         CancellationToken cancellationToken)

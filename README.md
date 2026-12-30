@@ -99,7 +99,7 @@ dotnet test
 - [x] Management summary endpoint with DB-level aggregations and delayed shipment calculation.
 - [x] Consistent RFC 7807 `ProblemDetails` error handling via `IExceptionHandler` with no stack trace leaks.
 - [x] FluentValidation + Domain invariants kept completely outside controllers.
-- [x] 15 automated xUnit tests covering domain workflow, service validation/conflicts, DB-level search/paging, and summary/delayed counts.
+- [x] 16 automated xUnit tests covering domain workflow, service validation/conflicts, DB-level search/paging, status-history persistence, and summary/delayed counts.
 - [x] Swagger/OpenAPI UI + `ShippingErp.http` sample requests.
 - [x] `ARCHITECTURE.md` answering all 8 architecture & leadership questions.
 

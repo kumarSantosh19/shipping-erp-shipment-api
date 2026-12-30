@@ -36,7 +36,7 @@ Content-Type: application/json
 }
 
 ### 3. Get Shipment by ID (replace with an actual ID)
-@shipmentId = 00000000-0000-0000-0000-000000000000
+@shipmentId = 1
 GET {{baseUrl}}/api/shipments/{{shipmentId}}
 
 ### 4. Search Shipments with filters, sorting, and pagination

@@ -12,6 +12,9 @@ public sealed class ShipmentStatusHistoryConfiguration : IEntityTypeConfiguratio
 
         builder.HasKey(h => h.Id);
 
+        builder.Property(h => h.Id)
+            .ValueGeneratedOnAdd();
+
         builder.Property(h => h.ShipmentId)
             .IsRequired();
 

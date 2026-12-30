@@ -3,7 +3,7 @@ using ShippingErp.Domain.Enums;
 namespace ShippingErp.Application.DTOs;
 
 public sealed record ShipmentStatusHistoryResponse(
-    Guid Id,
+    int Id,
     ShipmentStatus? PreviousStatus,
     ShipmentStatus NewStatus,
     DateTimeOffset ChangedAt,
@@ -11,7 +11,7 @@ public sealed record ShipmentStatusHistoryResponse(
     string? Remarks);
 
 public sealed record ShipmentResponse(
-    Guid Id,
+    int Id,
     string ShipmentNumber,
     string CustomerName,
     string Origin,
@@ -31,7 +31,7 @@ public sealed record ShipmentResponse(
     IReadOnlyList<ShipmentStatusHistoryResponse> StatusHistory);
 
 public sealed record ShipmentListItemResponse(
-    Guid Id,
+    int Id,
     string ShipmentNumber,
     string CustomerName,
     string Origin,

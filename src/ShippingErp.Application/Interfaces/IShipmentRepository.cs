@@ -6,7 +6,7 @@ namespace ShippingErp.Application.Interfaces;
 
 public interface IShipmentRepository
 {
-    Task<Shipment?> GetByIdAsync(Guid id, bool includeHistory, bool asNoTracking, CancellationToken cancellationToken);
+    Task<Shipment?> GetByIdAsync(int id, bool includeHistory, bool asNoTracking, CancellationToken cancellationToken);
     Task<bool> ExistsByShipmentNumberAsync(string shipmentNumber, CancellationToken cancellationToken);
     Task<PagedResult<Shipment>> SearchAsync(ShipmentFilterRequest filter, CancellationToken cancellationToken);
     Task<ManagementSummaryResponse> GetSummaryAsync(DateTimeOffset asOfUtc, CancellationToken cancellationToken);

@@ -17,6 +17,9 @@ public sealed class ShipmentConfiguration : IEntityTypeConfiguration<Shipment>
 
         builder.HasKey(s => s.Id);
 
+        builder.Property(s => s.Id)
+            .ValueGeneratedOnAdd();
+
         builder.Property(s => s.ShipmentNumber)
             .IsRequired()
             .HasMaxLength(Shipment.MaxShipmentNumberLength);

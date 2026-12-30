@@ -24,9 +24,11 @@ namespace ShippingErp.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("ShippingErp.Domain.Entities.Shipment", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("AssignedEmployeeId")
                         .IsRequired()
@@ -123,9 +125,11 @@ namespace ShippingErp.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("ShippingErp.Domain.Entities.ShipmentStatusHistory", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTimeOffset>("ChangedAt")
                         .HasColumnType("datetimeoffset");
@@ -148,8 +152,8 @@ namespace ShippingErp.Infrastructure.Persistence.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<Guid>("ShipmentId")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<int>("ShipmentId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 

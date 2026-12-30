@@ -28,7 +28,7 @@ public sealed class Shipment
 
     private readonly List<ShipmentStatusHistory> _statusHistory = [];
 
-    public Guid Id { get; private set; }
+    public int Id { get; private set; }
     public string ShipmentNumber { get; private set; } = string.Empty;
     public string CustomerName { get; private set; } = string.Empty;
     public string Origin { get; private set; } = string.Empty;
@@ -98,7 +98,6 @@ public sealed class Shipment
         var nowUtc = utcNow.ToUniversalTime();
         var shipment = new Shipment
         {
-            Id = Guid.NewGuid(),
             ShipmentNumber = shipmentNumber.Trim().ToUpperInvariant(),
             CustomerName = customerName.Trim(),
             Origin = origin.Trim(),
@@ -120,7 +119,6 @@ public sealed class Shipment
             : createdByEmployeeId;
 
         shipment._statusHistory.Add(ShipmentStatusHistory.Create(
-            shipment.Id,
             previousStatus: null,
             newStatus: ShipmentStatus.Draft,
             changedAt: nowUtc,
@@ -154,7 +152,6 @@ public sealed class Shipment
         UpdatedAt = nowUtc;
 
         _statusHistory.Add(ShipmentStatusHistory.Create(
-            Id,
             previousStatus,
             newStatus,
             nowUtc,

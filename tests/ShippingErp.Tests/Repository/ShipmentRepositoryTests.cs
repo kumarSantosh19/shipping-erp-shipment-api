@@ -119,6 +119,42 @@ public sealed class ShipmentRepositoryTests : IDisposable
         Assert.Equal("SHP-SEA-04", result.Items[1].ShipmentNumber);
     }
 
+    [Fact]
+    public async Task UpdateStatus_OnTrackedShipment_InsertsNewHistoryRowWithoutConcurrencyError()
+    {
+        var now = new DateTimeOffset(2026, 12, 30, 12, 0, 0, TimeSpan.Zero);
+
+        var shipment = Shipment.Create(
+            "SHP-HIST-01", "History Test Co", "Mumbai", "Dubai", ShipmentMode.Sea,
+            10000m, 6000m, "BR-MUM", "EMP-1",
+            now.AddDays(1), now.AddDays(5), now);
+
+        await _repository.AddAsync(shipment, CancellationToken.None);
+        await _repository.SaveChangesAsync(CancellationToken.None);
+        _dbContext.ChangeTracker.Clear();
+
+        var tracked = await _repository.GetByIdAsync(
+            shipment.Id,
+            includeHistory: true,
+            asNoTracking: false,
+            CancellationToken.None);
+
+        Assert.NotNull(tracked);
+        tracked!.ChangeStatus(ShipmentStatus.Booked, "EMP-2", "Carrier confirmed", now.AddMinutes(30));
+        await _repository.SaveChangesAsync(CancellationToken.None);
+
+        _dbContext.ChangeTracker.Clear();
+        var reloaded = await _repository.GetByIdAsync(
+            shipment.Id,
+            includeHistory: true,
+            asNoTracking: true,
+            CancellationToken.None);
+
+        Assert.NotNull(reloaded);
+        Assert.Equal(ShipmentStatus.Booked, reloaded!.Status);
+        Assert.Equal(2, reloaded.StatusHistory.Count);
+    }
+
     public void Dispose()
     {
         _dbContext.Dispose();
