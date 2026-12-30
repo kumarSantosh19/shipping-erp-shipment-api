@@ -1,0 +1,73 @@
+@baseUrl = http://localhost:5150
+
+### 1. Create a Shipment (auto-generated ShipmentNumber)
+POST {{baseUrl}}/api/shipments
+Content-Type: application/json
+
+{
+  "customerName": "Oceanic Imports Ltd.",
+  "origin": "Mumbai",
+  "destination": "Dubai",
+  "mode": "Sea",
+  "estimatedRevenue": 15000.00,
+  "estimatedCost": 9800.00,
+  "branchId": "BR-MUM",
+  "assignedEmployeeId": "EMP-201",
+  "expectedDepartureDate": "2026-12-31T08:00:00Z",
+  "expectedArrivalDate": "2027-01-08T18:00:00Z"
+}
+
+### 2. Create a Shipment with explicit ShipmentNumber
+POST {{baseUrl}}/api/shipments
+Content-Type: application/json
+
+{
+  "shipmentNumber": "SHP-2026-90001",
+  "customerName": "Swift Cargo Inc.",
+  "origin": "Delhi",
+  "destination": "London",
+  "mode": "Air",
+  "estimatedRevenue": 8500.00,
+  "estimatedCost": 6100.00,
+  "branchId": "BR-DEL",
+  "assignedEmployeeId": "EMP-202",
+  "expectedDepartureDate": "2027-01-02T06:00:00Z",
+  "expectedArrivalDate": "2027-01-04T14:00:00Z"
+}
+
+### 3. Get Shipment by ID (replace with an actual ID)
+@shipmentId = 00000000-0000-0000-0000-000000000000
+GET {{baseUrl}}/api/shipments/{{shipmentId}}
+
+### 4. Search Shipments with filters, sorting, and pagination
+GET {{baseUrl}}/api/shipments?status=InTransit&mode=Sea&branchId=BR-MUM&sortBy=expectedArrivalDate&sortDirection=asc&page=1&pageSize=10
+
+### 5. Update Shipment Status (Draft -> Booked)
+PATCH {{baseUrl}}/api/shipments/{{shipmentId}}/status
+Content-Type: application/json
+
+{
+  "newStatus": "Booked",
+  "changedByEmployeeId": "EMP-201",
+  "remarks": "Carrier booking confirmed."
+}
+
+### 6. Management Summary
+GET {{baseUrl}}/api/shipments/summary
+
+### 7. Validation Error Example (Arrival before Departure)
+POST {{baseUrl}}/api/shipments
+Content-Type: application/json
+
+{
+  "customerName": "Test Co.",
+  "origin": "Pune",
+  "destination": "Chennai",
+  "mode": "Road",
+  "estimatedRevenue": 1000,
+  "estimatedCost": 800,
+  "branchId": "BR-PUN",
+  "assignedEmployeeId": "EMP-100",
+  "expectedDepartureDate": "2027-01-10T10:00:00Z",
+  "expectedArrivalDate": "2027-01-09T10:00:00Z"
+}

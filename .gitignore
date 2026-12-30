@@ -1,0 +1,15 @@
+## Ignore .NET build outputs & IDE files
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+.vscode/
+.idea/
+TestResults/
+*.log
+*.db
+*.db-shm
+*.db-wal
+appsettings.Local.json
